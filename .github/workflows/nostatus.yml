@@ -15,14 +15,14 @@ jobs:
     if: vars.NOSTATUS == 'true'
     runs-on: ubuntu-latest
     permissions:
-      actions: read
+      actions: write # the run cancels itself after a rebase or when its pull request was closed
       contents: write
       pull-requests: read
     concurrency:
       group: nostatus-wait-${{ github.head_ref }}
       cancel-in-progress: true
     steps:
-      - uses: udondan/boarding-gate@main # zizmor: ignore[unpinned-uses] the ref under test
+      - uses: udondan/boarding-gate@fix/cancel-with-github-token # zizmor: ignore[unpinned-uses] the ref under test
         with:
           poll-interval-seconds: ${{ vars.POLL || '10' }}
           queued-poll-interval-seconds: ${{ vars.QUEUED_POLL || '30' }}
